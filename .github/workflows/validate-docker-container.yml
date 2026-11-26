@@ -24,7 +24,7 @@ on:
 
 concurrency:
   group: validate-docker-container
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   validate-container:
@@ -141,7 +141,7 @@ jobs:
           exit 1
         fi
 
-    - name: Validate hb-serivice status
+    - name: Validate hb-serivce status
       working-directory: ./test
       run: |
         echo "Validating hb-service status inside container..."
